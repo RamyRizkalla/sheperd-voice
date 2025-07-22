@@ -236,6 +236,33 @@ class _HomeScreenState extends State<HomeScreen> {
                                       );
                                     },
                                   ),
+                                 if (SharedPrefManager.getLocale() == LocaleExt.arabic)
+                                   HomeButton(
+                                    title: AppLocalizations.of(context)!.pdfViewTitle,
+                                    icon: Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        SvgPicture.asset(
+                                          'assets/images/g10.svg',
+                                          width: 24,
+                                          height: 24,
+                                        ),
+                                        const SizedBox(width: 8),
+                                        SvgPicture.asset(
+                                          'assets/images/g12.svg',
+                                          width: 24,
+                                          height: 24,
+                                        ),
+                                      ],
+                                    ),
+                                    backgroundColor: const Color(0xFF0D4F2A),
+                                    onPressed: () {
+                                      Navigator.push(
+                                        context,
+                                        MaterialPageRoute(builder: (context) => const PdfViewerPage()),
+                                      );
+                                    },
+                                   ),
                                 ],
                               ),
                             ),
