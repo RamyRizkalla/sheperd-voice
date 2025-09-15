@@ -18,6 +18,8 @@ class Images {
   static final Widget popeIcon = SvgPicture.asset('$_path/pope_icon.$_svg');
   static final Widget usbIcon = Image.asset('$_path/usb_icon.png');
   static final Widget whatsappIcon = Image.asset('$_path/whatsapp_icon.png');
+  static final Widget dollarIcon = SvgPicture.asset('$_path/dollar_icon.png');
+  static final Widget multipleBooksIcon = SvgPicture.asset('$_path/multiple_books_icon.png');
 
   // Headers
   static final Widget filmsHeader = Image.asset('$_path/films_header.png');

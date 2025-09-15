@@ -22,6 +22,7 @@ import '../../global/constants/image_constants.dart';
 import '../../global/helpers/shared_pref_manager.dart';
 import '../books/books_categories.dart';
 import '../films/film_player.dart';
+import '../shared/asset_pdf_viewer.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -238,28 +239,25 @@ class _HomeScreenState extends State<HomeScreen> {
                                   ),
                                  if (SharedPrefManager.getLocale() == LocaleExt.arabic)
                                    HomeButton(
-                                    title: AppLocalizations.of(context)!.pdfViewTitle,
+                                    title: 'PDF title',
                                     icon: Row(
                                       mainAxisSize: MainAxisSize.min,
                                       children: [
-                                        SvgPicture.asset(
-                                          'assets/images/g10.svg',
-                                          width: 24,
-                                          height: 24,
-                                        ),
+                                        Images.multipleBooksIcon,
                                         const SizedBox(width: 8),
-                                        SvgPicture.asset(
-                                          'assets/images/g12.svg',
-                                          width: 24,
-                                          height: 24,
-                                        ),
+                                        Images.multipleBooksIcon,
                                       ],
                                     ),
                                     backgroundColor: const Color(0xFF0D4F2A),
                                     onPressed: () {
                                       Navigator.push(
                                         context,
-                                        MaterialPageRoute(builder: (context) => const PdfViewerPage()),
+                                        MaterialPageRoute(
+                                          builder: (context) => const AssetPDFViewer(
+                                            title: 'Patristic Books',
+                                            assetPath: 'assets/pdf/patristic_books.pdf',
+                                          ),
+                                        ),
                                       );
                                     },
                                    ),
