@@ -101,6 +101,9 @@ class APIClient {
     } else if (SharedPrefManager.getLocale() == LocaleExt.french) {
       flashContentLink =
           'https://drive.google.com/drive/folders/1E-O-OL1NUnI7VLUwT3U1GzGFEQjcUK2r?usp=sharing';
+    } else {
+      flashContentLink =
+          'https://drive.google.com/drive/folders/1gdYMJBuDKX--L-YbH_omH2qm4Yr_T-UR?usp=drive_link';
     }
 
     var usbContent = ItemResponse(
@@ -111,11 +114,7 @@ class APIClient {
       updatedAt: '',
     );
 
-    if (SharedPrefManager.getLocale() == LocaleExt.arabic) {
-      return [usbExplanation];
-    } else {
-      return [usbExplanation, usbContent];
-    }
+    return [usbExplanation, usbContent];
   }
 
   Future<List<CategoryResponse>> getCategories({

@@ -8,6 +8,7 @@ class ColorConstants {
   static const Color red = Color(0xFFF35525);
   static const Color blue = Color(0xFF004E90);
   static const Color whatsappGreen = Color(0xFF25D366);
+  static const Color darkGreen = Color(0xFF0D4F2A);
 
   static const Color homeTitle = Color(0xFF2A789E);
 }

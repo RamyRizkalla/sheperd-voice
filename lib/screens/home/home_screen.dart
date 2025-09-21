@@ -237,30 +237,29 @@ class _HomeScreenState extends State<HomeScreen> {
                                       );
                                     },
                                   ),
-                                 if (SharedPrefManager.getLocale() == LocaleExt.arabic)
-                                   HomeButton(
-                                    title: 'PDF title',
-                                    icon: Row(
-                                      mainAxisSize: MainAxisSize.min,
-                                      children: [
-                                        Images.multipleBooksIcon,
-                                        const SizedBox(width: 8),
-                                        Images.multipleBooksIcon,
-                                      ],
-                                    ),
-                                    backgroundColor: const Color(0xFF0D4F2A),
-                                    onPressed: () {
-                                      Navigator.push(
-                                        context,
-                                        MaterialPageRoute(
-                                          builder: (context) => const AssetPDFViewer(
-                                            title: 'Patristic Books',
-                                            assetPath: 'assets/pdf/patristic_books.pdf',
+                                  if (SharedPrefManager.getLocale() ==
+                                      LocaleExt.arabic) ...[
+                                    const SizedBox(height: 20),
+                                    HomeButton(
+                                      title: AppLocalizations.of(context)!
+                                          .booksPdfTitle,
+                                      icon: Images.multipleBooksIcon,
+                                      backgroundColor: ColorConstants.darkGreen,
+                                      onPressed: () {
+                                        Navigator.push(
+                                          context,
+                                          MaterialPageRoute(
+                                            builder: (context) =>
+                                                const AssetPDFViewer(
+                                              title: "",
+                                              assetPath:
+                                                  'assets/pdf/patristic_books.pdf',
+                                            ),
                                           ),
-                                        ),
-                                      );
-                                    },
-                                   ),
+                                        );
+                                      },
+                                    ),
+                                  ]
                                 ],
                               ),
                             ),
