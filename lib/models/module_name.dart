@@ -1,1 +1,1 @@
-enum ModuleName { film, song, book, activity, popeWord, usb }
+enum ModuleName { film, song, book, activity, audio, popeWord, usb }

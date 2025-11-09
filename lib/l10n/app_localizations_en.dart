@@ -25,6 +25,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get activitiesTitle => 'Sunday School Activities';
 
   @override
+  String get audioStoriesTitle => 'Audio Stories';
+
+  @override
   String get popeTitle => 'Pope\'s Word';
 
   @override

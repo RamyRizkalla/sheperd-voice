@@ -7,6 +7,7 @@ import 'package:shepherd_voice/global/extensions/text_style_ext.dart';
 import 'package:shepherd_voice/main.dart';
 import 'package:shepherd_voice/network/push_notification_service.dart';
 import 'package:shepherd_voice/screens/activities/activities_screen.dart';
+import 'package:shepherd_voice/screens/audio/audio_screen.dart';
 import 'package:shepherd_voice/screens/books/books_screen.dart';
 import 'package:shepherd_voice/screens/change_language/LanguageChangerDialog.dart';
 import 'package:shepherd_voice/screens/films/films_category.dart';
@@ -196,6 +197,21 @@ class _HomeScreenState extends State<HomeScreen> {
                                         CupertinoPageRoute(
                                           builder: (context) =>
                                               const ActivitiesScreen(),
+                                        ),
+                                      );
+                                    },
+                                  ),
+                                  const SizedBox(height: 20),
+                                  HomeButton(
+                                    title: AppLocalizations.of(context)!.audioStoriesTitle,
+                                    icon: Images.audioIcon,
+                                    backgroundColor: ColorConstants.darkRed,
+                                    onPressed: () {
+                                      Navigator.push(
+                                        context,
+                                        CupertinoPageRoute(
+                                          builder: (context) =>
+                                          const AudioScreen(),
                                         ),
                                       );
                                     },

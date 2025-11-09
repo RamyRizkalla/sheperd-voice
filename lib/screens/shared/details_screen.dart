@@ -20,6 +20,7 @@ class DetailsWidget extends StatefulWidget {
   final Widget headerImage;
   final Color themeColor;
   final void Function(ModuleResponse item) onPressed;
+  final Widget Function(ModuleResponse item)? onIconChanged;
 
   const DetailsWidget({
     super.key,
@@ -30,6 +31,7 @@ class DetailsWidget extends StatefulWidget {
     required this.headerImage,
     required this.themeColor,
     required this.onPressed,
+    this.onIconChanged,
   });
 
   @override
@@ -147,7 +149,9 @@ class _DetailsWidgetState extends State<DetailsWidget> {
                   child: ListItem(
                     title: items[index].title,
                     titleColor: Colors.black,
-                    icon: widget.icon,
+                    icon: widget.onIconChanged != null
+                        ? widget.onIconChanged!(items[index])
+                        : widget.icon,
                     backgroundColor: widget.themeColor.withOpacity(0.25),
                     onPressed: () {
                       widget.onPressed(items[index]);

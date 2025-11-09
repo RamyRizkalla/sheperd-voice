@@ -37,6 +37,19 @@ class APIClient {
     );
   }
 
+  Future<List<ItemResponse>> getAudios({
+    int? categoryId,
+    required int page,
+    int pageSize = Constants.pageSize,
+  }) async {
+    return _getItems(
+      module: ModuleName.audio,
+      converter: (json) => ItemResponse.fromJson(json),
+      page: page,
+      pageSize: pageSize,
+    );
+  }
+
   Future<List<ItemResponse>> getHymens({
     required int page,
     int pageSize = Constants.pageSize,

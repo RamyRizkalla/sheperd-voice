@@ -12,6 +12,7 @@ class Images {
 
   static final Widget activityIcon =
       SvgPicture.asset('$_path/activity_icon.$_svg');
+  static final Widget audioIcon = SvgPicture.asset('$_path/audio_icon.$_svg');
   static final Widget booksIcon = SvgPicture.asset('$_path/books_icon.$_svg');
   static final Widget filmsIcon = SvgPicture.asset('$_path/films_icon.$_svg');
   static final Widget musicIcon = SvgPicture.asset('$_path/music_icon.$_svg');
@@ -22,6 +23,7 @@ class Images {
   static final Widget multipleBooksIcon = SvgPicture.asset('$_path/multiple_books_icon.$_svg');
 
   // Headers
+  static final Widget audioHeader = SvgPicture.asset('$_path/audio_header.$_svg');
   static final Widget filmsHeader = Image.asset('$_path/films_header.png');
   static final Widget musicHeader = Image.asset('$_path/music_header.png');
   static final Widget booksHeader = Image.asset('$_path/books_header.png');

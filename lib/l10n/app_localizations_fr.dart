@@ -25,6 +25,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get activitiesTitle => 'Des activités';
 
   @override
+  String get audioStoriesTitle => 'Des histoires audio';
+
+  @override
   String get popeTitle => 'La parole du Papa';
 
   @override

@@ -130,6 +130,12 @@ abstract class AppLocalizations {
   /// **'Sunday School Activities'**
   String get activitiesTitle;
 
+  /// No description provided for @audioStoriesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Audio Stories'**
+  String get audioStoriesTitle;
+
   /// No description provided for @popeTitle.
   ///
   /// In en, this message translates to:

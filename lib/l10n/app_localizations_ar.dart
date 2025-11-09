@@ -24,6 +24,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get activitiesTitle => 'أنشطة مدارس الأحد';
 
   @override
+  String get audioStoriesTitle => 'قصص مسموعة';
+
+  @override
   String get popeTitle => 'كلمة قداسة البابا';
 
   @override
