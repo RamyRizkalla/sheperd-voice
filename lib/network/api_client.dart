@@ -135,7 +135,8 @@ class APIClient {
   }) async {
     Map<String, String> params = {
       'locale': _languagePref(),
-      'type': StringUtils.camelCaseToLowerUnderscore(module.name)
+      'type': StringUtils.camelCaseToLowerUnderscore(module.name),
+      'per_page': '300'
     };
     var response =
         await http.get(Uri.http(baseUrl, '$_api/categories', params));
