@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:shepherd_voice/l10n/app_localizations.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:youtube_player_flutter/youtube_player_flutter.dart';
+import 'package:youtube_player_iframe/youtube_player_iframe.dart';
 
 import '../../global/extensions/text_style_ext.dart';
 
@@ -20,14 +20,21 @@ class _FilmPlayerState extends State<FilmPlayer> {
 
   @override
   void initState() {
+    final videoId = YoutubePlayerController.convertUrlToId(widget.youtubeLink) ?? '';
     _controller = YoutubePlayerController(
-      initialVideoId: YoutubePlayer.convertUrlToId(widget.youtubeLink)!,
-      flags: const YoutubePlayerFlags(
-        autoPlay: true,
+      params: const YoutubePlayerParams(
         enableCaption: false,
+        showFullscreenButton: true
       ),
     );
+    _controller.cueVideoById(videoId: videoId);
     super.initState();
+  }
+
+  @override
+  void dispose() {
+    _controller.close();
+    super.dispose();
   }
 
   @override
@@ -52,54 +59,50 @@ class _FilmPlayerState extends State<FilmPlayer> {
   }
 
   youtubeHierarchy() {
-    return YoutubePlayerBuilder(
-      player: YoutubePlayer(
-        controller: _controller,
-      ),
-      builder: (context, player) {
-        return Column(
-          mainAxisAlignment: MainAxisAlignment.start,
-          children: [
-            Text(
-              AppLocalizations.of(context)!.filmHint,
-              textAlign: TextAlign.start,
-              style: TextStyleExt.scheherazadeNew(
-                textStyle: const TextStyle(
-                  color: Colors.black,
-                  fontSize: 16,
-                  fontWeight: FontWeight.w700,
-                ),
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.start,
+      children: [
+        Text(
+          AppLocalizations.of(context)!.filmHint,
+          textAlign: TextAlign.start,
+          style: TextStyleExt.scheherazadeNew(
+            textStyle: const TextStyle(
+              color: Colors.black,
+              fontSize: 16,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        ),
+        const SizedBox(
+          height: 25,
+        ),
+        ElevatedButton(
+          style: ElevatedButton.styleFrom(
+            minimumSize: const Size.fromHeight(50),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(0.0),
+            ),
+          ),
+          onPressed: () => _navigateToYoutube(),
+          child: Text(
+            widget.title,
+            textAlign: TextAlign.start,
+            style: TextStyleExt.scheherazadeNew(
+              textStyle: const TextStyle(
+                decoration: TextDecoration.underline,
+                color: Colors.black,
+                fontSize: 20,
+                fontWeight: FontWeight.w700,
               ),
             ),
-            const SizedBox(
-              height: 25,
-            ),
-            ElevatedButton(
-              style: ElevatedButton.styleFrom(
-                minimumSize: const Size.fromHeight(50),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(0.0),
-                ), // fromHeight use double.infinity as width and 40 is the height
-              ),
-              onPressed: () => _navigateToYoutube(),
-              child: Text(
-                widget.title,
-                textAlign: TextAlign.start,
-                style: TextStyleExt.scheherazadeNew(
-                  textStyle: const TextStyle(
-                    decoration: TextDecoration.underline,
-                    color: Colors.black,
-                    fontSize: 20,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-              ),
-            ),
-            player,
-            //some other widgets
-          ],
-        );
-      },
+          ),
+        ),
+        YoutubePlayer(
+          controller: _controller,
+          aspectRatio: 16 / 9,
+        ),
+        //some other widgets
+      ],
     );
   }
 
